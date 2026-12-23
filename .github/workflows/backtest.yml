@@ -1,0 +1,37 @@
+name: Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      coins:
+        description: "How many top coins (3-60)"
+        default: "25"
+      candles:
+        description: "1h candles per coin (600-20000; 12000 is about 500 days, use about 15 coins)"
+        default: "2000"
+      step:
+        description: "Test every Nth candle (2 is thorough, 4 is faster)"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run backtest
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_STATUS_TOKEN: ${{ secrets.TELEGRAM_STATUS_TOKEN }}
+          TELEGRAM_STATUS_CHAT_ID: ${{ secrets.TELEGRAM_STATUS_CHAT_ID }}
+          BT_COINS: ${{ github.event.inputs.coins }}
+          BT_CANDLES: ${{ github.event.inputs.candles }}
+          BT_STEP: ${{ github.event.inputs.step }}
+        run: python backtest.py

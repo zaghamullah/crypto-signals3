@@ -1,1 +1,64 @@
+name: Crypto signals
 
+on:
+  schedule:
+    - cron: "*/5 * * * *"    # every 5 minutes (GitHub minimum; may run a bit late)
+  workflow_dispatch:          # lets you press "Run workflow" manually
+    inputs:
+      status:
+        description: "Send a status message to Telegram now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write             # needed to save state.json
+
+concurrency:
+  group: signals
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load data branch
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive FETCH_HEAD | tar -x -C data
+          elif [ -f state.json ]; then
+            cp state.json data/state.json      # first run: carry over the existing record from main
+          fi
+      - name: Check signals
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEND_STATUS: ${{ github.event.inputs.status }}
+          DATA_DIR: data
+          TELEGRAM_STATUS_TOKEN: ${{ secrets.TELEGRAM_STATUS_TOKEN }}
+          TELEGRAM_STATUS_CHAT_ID: ${{ secrets.TELEGRAM_STATUS_CHAT_ID }}
+          TELEGRAM_SUMMARY_TOKEN: ${{ secrets.TELEGRAM_SUMMARY_TOKEN }}
+          TELEGRAM_SUMMARY_CHAT_ID: ${{ secrets.TELEGRAM_SUMMARY_CHAT_ID }}
+          TELEGRAM_TRADES_TOKEN: ${{ secrets.TELEGRAM_TRADES_TOKEN }}
+          TELEGRAM_TRADES_CHAT_ID: ${{ secrets.TELEGRAM_TRADES_CHAT_ID }}
+        run: python signal_once.py
+      - name: Save data
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data
+          [ -f state.json ] || exit 0
+          rm -rf .git
+          git init -q -b data
+          git config user.name "signal-bot"
+          git config user.email "signal-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
