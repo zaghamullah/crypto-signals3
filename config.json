@@ -1,0 +1,25 @@
+{
+  "config_version": 2,
+  "profile": "balanced",
+  "ui_mode": "basic",
+  "bot": {
+    "name": "",
+    "site_url": ""
+  },
+  "signal_engine": {
+    "engine": "legacy"
+  },
+  "trading": {
+    "signals_enabled": true,
+    "sides": "both"
+  },
+  "alerts": {
+    "status": {
+      "interval_minutes": 120
+    },
+    "daily_summary": {
+      "time": "22:00",
+      "timezone": "Asia/Karachi"
+    }
+  }
+}

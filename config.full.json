@@ -1,0 +1,190 @@
+{
+  "config_version": 2,
+  "profile": "balanced",
+  "ui_mode": "basic",
+  "bot": {
+    "name": "",
+    "site_url": ""
+  },
+  "timezone": {
+    "display": "Asia/Karachi"
+  },
+  "scheduler": {
+    "scan_interval_minutes": 5,
+    "quiet_hours_utc": [],
+    "expire_hours": 72
+  },
+  "alerts": {
+    "signals": {
+      "enabled": true,
+      "bot": "TELEGRAM_TOKEN",
+      "chat": "TELEGRAM_CHAT_ID",
+      "retries": 2,
+      "cooldown_minutes": 0
+    },
+    "trade_close": {
+      "enabled": true,
+      "bot": "TELEGRAM_TOKEN",
+      "chat": "TELEGRAM_CHAT_ID",
+      "retries": 2,
+      "cooldown_minutes": 0
+    },
+    "status": {
+      "enabled": true,
+      "bot": "TELEGRAM_STATUS_TOKEN",
+      "chat": "TELEGRAM_STATUS_CHAT_ID",
+      "retries": 2,
+      "cooldown_minutes": 0,
+      "interval_minutes": 120
+    },
+    "daily_summary": {
+      "enabled": true,
+      "bot": "TELEGRAM_STATUS_TOKEN",
+      "chat": "TELEGRAM_STATUS_CHAT_ID",
+      "retries": 2,
+      "cooldown_minutes": 0,
+      "time": "22:00",
+      "timezone": "Asia/Karachi"
+    }
+  },
+  "market": {
+    "top_n": 100,
+    "max_deep": 30
+  },
+  "trading": {
+    "signals_enabled": true,
+    "trading_enabled": false,
+    "mode": "paper",
+    "sides": "both"
+  },
+  "risk_management": {
+    "max_open": 6,
+    "max_same_side": 4,
+    "max_sl_pct": 4.0,
+    "max_alerts_per_run": 15,
+    "cautious_mode": {
+      "enabled": true,
+      "window": 10,
+      "min_trades": 8,
+      "max_win_rate": 0.2
+    }
+  },
+  "signal_engine": {
+    "engine": "legacy",
+    "pre_score": 25,
+    "good_score": 40,
+    "great_score": 60,
+    "min_confirm_layers": 3,
+    "require_daily_trend": false,
+    "btc_filter": true
+  },
+  "signal_quality": {
+    "min_score": 70,
+    "strong_score": 80,
+    "long_min_score": 70,
+    "short_min_score": 70,
+    "min_rr": 1.5,
+    "additional_confirmation": {
+      "require_15m": true,
+      "require_5m": true
+    },
+    "weights": {
+      "htf": 20,
+      "structure": 20,
+      "entry": 15,
+      "volume": 10,
+      "momentum": 10,
+      "smc": 15,
+      "rr": 10
+    },
+    "filters": {
+      "weak_trend": true,
+      "sideways": true,
+      "low_volume": true,
+      "high_volatility": true,
+      "conflicting_indicators": true,
+      "min_rr": true,
+      "htf_ltf_conflict": true,
+      "news_event": false
+    },
+    "adx_min": 18,
+    "low_volume_ratio": 0.5,
+    "max_atr_pct": 6.0
+  },
+  "exit_management": {
+    "exit_mode": "atr",
+    "rr": 2.0,
+    "min_rr": 1.5,
+    "smc_buffer": 0.4,
+    "tp_buffer": 0.15
+  },
+  "concepts": {
+    "rsi": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "macd": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "divergence": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "ema_trend": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "cross": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "trendline": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "bollinger": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "support_resistance": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "volume": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "taker_ratio": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "candle_patterns": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "liquidity_sweep": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "bos_choch": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "fvg": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "order_block": {
+      "enabled": true,
+      "weight": 1.0
+    },
+    "premium_discount": {
+      "enabled": true,
+      "weight": 1.0
+    }
+  },
+  "logging": {
+    "keep_deliveries": 100
+  }
+}

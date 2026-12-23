@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1620">
+<title>Help · JTech Crypto Signals</title>
+<style>
+:root{--bg:#edf0f3;--pn:#fff;--ink:#16202e;--mut:#667385;--ln:#d5dbe3;--pos:#0e8a86;--neg:#c2432f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1620;--pn:#17212e;--ink:#e8edf3;--mut:#93a1b3;--ln:#263344;--pos:#35c4be;--neg:#f0705b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 80px}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font:700 22px/1.2 Georgia,serif;margin:0 0 4px}h2{font-size:16px;margin:22px 0 6px}
+.sub,.u{color:var(--mut);font-size:13px}
+dl{margin:0}dt{font-weight:700;margin-top:11px}dd{margin:2px 0 0;color:var(--ink)}dd .u{display:block;direction:rtl;text-align:right}
+.bx{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:8px 0}
+code{background:var(--ln);padding:1px 6px;border-radius:4px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td{border-top:1px solid var(--ln);padding:6px 4px;vertical-align:top}td:first-child{white-space:nowrap}
+a{color:var(--pos)}
+.nb{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}.nb a{flex:1;text-align:center;padding:12px 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px}.nb a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Help</h1>
+<p class="sub">How to read the signals, what the words mean, and what to do when something looks wrong. Tip: in Chrome, menu ⋮ → Add to Home screen gives you an app icon.</p>
+
+<h2>How to use the system</h2>
+<div class="bx">
+<b>1.</b> The bot checks the market every 5 minutes and sends a Telegram message only when a signal appears or a trade closes.<br>
+<b>2.</b> Open the <b>Signals</b> page to see open trades, your record and the system status.<br>
+<b>3.</b> Use <b>Scanner</b> to analyze any coin yourself with a chart, filters and a quick backtest.<br>
+<b>4.</b> Treat every signal as an idea to check, not an order. Paper trade first. This is not financial advice.
+</div>
+
+<h2>Reading a signal card</h2>
+<dl>
+<dt>GOOD / GREAT</dt><dd>The final score out of 100. GOOD is 40 or more, GREAT is 60 or more (changeable in config.json).<span class="u">فائنل اسکور 100 میں سے۔ GREAT زیادہ مضبوط سگنل ہے۔</span></dd>
+<dt>Entry, Stop-loss (SL), Target (TP)</dt><dd>Where the trade starts, where it is closed at a loss, and where it is closed at a profit. The target is twice as far as the stop (R:R 1:2).<span class="u">انٹری، نقصان پر بند ہونے کی قیمت، اور منافع پر بند ہونے کی قیمت۔</span></dd>
+<dt>Timeframes 4/5</dt><dd>How many of the five timeframe groups agree (Macro, Trend, Timing, Entry, Seconds). More is better.<span class="u">کتنے ٹائم فریم گروپ اس سگنل سے متفق ہیں۔</span></dd>
+<dt>Net P/L, Win rate</dt><dd>Sum of every trade's result in %, and wins divided by wins plus losses. With a 1:2 target you need about 33% wins just to break even.<span class="u">نفع نقصان کا مجموعہ اور جیت کی شرح۔ برابری کے لیے تقریباً 33% چاہیے۔</span></dd>
+<dt>Best move in your favor</dt><dd>How far price went your way before the trade closed. Small means the direction was wrong, large means the stop or target is badly placed.</dd>
+<dt>Fake-out</dt><dd>A trade that hit its stop but still reached the target within 24 hours. Many fake-outs mean stops are too tight.</dd>
+</dl>
+
+<h2>Analysis words</h2>
+<dl>
+<dt>EMA 50 / 200, Golden / Death cross</dt><dd>Moving averages that show the trend. A golden cross is the 50 crossing above the 200, a death cross is the opposite.</dd>
+<dt>RSI, MACD</dt><dd>Momentum indicators. RSI under 30 is oversold, over 70 is overbought. MACD crossovers show momentum turning.</dd>
+<dt>ADX and regime</dt><dd>ADX measures trend strength. Under 18 the market is ranging, so trend signals are less reliable.</dd>
+<dt>BTC filter, relative strength</dt><dd>Most coins follow Bitcoin. A signal against BTC's trend is penalized, and a coin stronger than BTC is favored.</dd>
+<dt>Bollinger squeeze</dt><dd>Narrow bands usually come before a big move. A close outside the bands after a squeeze is a breakout.</dd>
+<dt>Liquidity sweep</dt><dd>Price spikes past obvious highs or lows to trigger stops, then closes back inside. Often a reversal sign.</dd>
+<dt>BOS / CHoCH</dt><dd>Break of structure continues the trend; change of character is the first break against it.</dd>
+<dt>Fair Value Gap, Order Block</dt><dd>A three-candle gap that price tends to revisit, and the last opposite candle before a strong move.</dd>
+<dt>Premium / Discount</dt><dd>Upper half of the recent range is expensive, lower half is cheap.</dd>
+<dt>Taker buy ratio</dt><dd>Share of volume from aggressive buyers. Above 55% is buying pressure.</dd>
+<dt>Funding rate, open interest, long/short</dt><dd>Futures crowding. Very high funding means longs are crowded, which is a reversal risk.</dd>
+<dt>Fear &amp; Greed</dt><dd>A 0 to 100 market mood number. Under 25 is extreme fear.</dd>
+</dl>
+
+<h2>Safety modes</h2>
+<dl>
+<dt>Cautious mode</dt><dd>If 8 or more of the last 10 closed trades lost, only GREAT signals are sent until results recover.<span class="u">پچھلی 10 ٹریڈز میں زیادہ ہاریں تو صرف GREAT سگنل آتے ہیں۔</span></dd>
+<dt>Portfolio limit</dt><dd>At most 6 open trades and 4 in the same direction, because crypto coins move together.</dd>
+<dt>Quiet hours</dt><dd>Optional hours (UTC) when no new signals are sent.</dd>
+</dl>
+
+<h2>Config Center and engines</h2>
+<dl>
+<dt>Config Center page</dt><dd>Change settings with switches and fields, check them, preview what changes, then copy the generated <code>config.json</code> into GitHub. Basic, Advanced and Professional modes show more or fewer settings. The page cannot write the file itself on purpose: a token in a web page would not be safe.</dd>
+<dt>Profiles</dt><dd><code>conservative</code>, <code>balanced</code>, <code>aggressive</code> are presets of thresholds and limits. Your own values in config.json always win.</dd>
+<dt>Engine: legacy, shadow, v2</dt><dd><b>legacy</b> is the current logic. <b>shadow</b>: legacy still decides, and Signal Quality Engine V2 only records what it would have done, so the two can be compared on the same trades (Signals page, History tab). <b>v2</b>: V2 decides. Switch to v2 only after shadow results look better.</dd>
+<dt>Alerts</dt><dd>Four independent alerts: <code>signals</code>, <code>trade_close</code>, <code>status</code> (default every 120 minutes) and <code>daily_summary</code> (default 22:00 Asia/Karachi, once per day). Each can be switched off and pointed at its own bot and chat by naming GitHub secrets, for example <code>"bot": "TELEGRAM_STATUS_TOKEN"</code>. Tokens and chat ids are never written in config.json.</dd>
+<dt>signals_enabled and trading_enabled</dt><dd><code>signals_enabled</code> off stops new signals but keeps monitoring open trades. <code>trading_enabled</code> is always off: this system only produces paper signals and never touches an exchange account.</dd>
+<dt>Concepts</dt><dd>In the <code>concepts</code> section every analysis concept (RSI, MACD, EMA trend, FVG, order block ...) can be switched off or given a weight from 0 to 3.</dd>
+<dt>Wrong values</dt><dd>A wrong value is ignored (the default is used) and Telegram tells you once. If the file is not valid JSON the last good copy is used.</dd>
+</dl>
+<h2>Settings (config.json in the repository)</h2>
+<div class="bx"><table>
+<tr><td colspan="2" class="u">The older flat names below still work. The new nested names (for example <code>signal_engine.good_score</code>) are listed in <code>config.full.json</code>.</td></tr>
+<tr><td><code>good_score</code></td><td>Score for GOOD (10-95)</td></tr>
+<tr><td><code>great_score</code></td><td>Score for GREAT</td></tr>
+<tr><td><code>pre_score</code></td><td>Minimum first-stage score before deeper checks</td></tr>
+<tr><td><code>min_confirm_layers</code></td><td>Timeframe groups that must agree (1-5)</td></tr>
+<tr><td><code>max_open</code>, <code>max_same_side</code></td><td>Portfolio limits</td></tr>
+<tr><td><code>max_sl_pct</code></td><td>Skip setups whose stop is wider than this %</td></tr>
+<tr><td><code>rr</code></td><td>Reward to risk, for example 2.0</td></tr>
+<tr><td><code>exit_mode</code></td><td><code>"atr"</code> (default): swing stop and a target at <code>rr</code> times the stop. <code>"smc"</code>: stop just beyond the nearest fair value gap, order block or swing, target just before the next opposing level. Setups without a clean level are skipped.</td></tr>
+<tr><td><code>sides</code></td><td><code>"both"</code> (default), <code>"buy"</code> or <code>"sell"</code>. Only signals in that direction are sent. Meant for forward tests, not as a recommendation.</td></tr>
+<tr><td><code>require_daily_trend</code></td><td><code>true</code>: skip signals whose own daily trend disagrees with the direction (default <code>false</code>).</td></tr>
+<tr><td><code>btc_filter</code></td><td><code>false</code> removes the BTC-trend and relative-strength adjustment from the score (default <code>true</code>).</td></tr>
+<tr><td><code>min_rr</code></td><td>smc mode only: skip a setup if the first clear target pays less than this reward to risk (default 1.5)</td></tr>
+<tr><td><code>smc_buffer</code>, <code>tp_buffer</code></td><td>smc mode: how many ATR beyond the level the stop sits (default 0.4), and how many ATR before the level the target sits (default 0.15)</td></tr>
+<tr><td><code>top_n</code></td><td>How many coins to scan (10-200)</td></tr>
+<tr><td><code>quiet_hours_utc</code></td><td>For example <code>[[22, 6]]</code> pauses signals from 22:00 to 06:00 UTC</td></tr>
+<tr><td><code>daily_summary_hour_utc</code></td><td>Hour of the daily Telegram summary, or <code>null</code> to turn it off</td></tr>
+</table>
+<p class="u">Edit the file on GitHub (pencil icon) and commit. A wrong value is ignored and the default is used. The change applies on the next run.</p></div>
+
+<h2>When something looks wrong</h2>
+<dl>
+<dt>"Bot may have stopped" on the Signals page</dt><dd>Open the repository's Actions tab. If the latest run has a red mark, open it, tap the red step and read the message. GitHub can also delay scheduled runs by several minutes.</dd>
+<dt>"No data yet"</dt><dd>Run the workflow once from Actions (Run workflow). The data appears after the run finishes.</dd>
+<dt>A source shows ✗ in the Scanner</dt><dd>That data service did not answer from your connection. The rest of the analysis still works, and the reason is shown next to the ✗.</dd>
+<dt>No signals for hours</dt><dd>This is normal when the market is quiet or cautious mode, the portfolio limit or quiet hours are active. The status message says which.</dd>
+<dt>History study</dt><dd>In Actions choose <b>History study → Run workflow</b>. It tests the same rules on up to 18 years of daily candles for crypto, forex, indices, stocks and commodities, compares older and newer periods against an always-long / always-short control, and scores each concept alone.</dd>
+<dt>Backtest</dt><dd>In Actions choose <b>Backtest → Run workflow</b>. It replays the bot's rules on 1h crypto candles, compares ATR exits with SMC exits, and scores each concept alone. The report goes to Telegram.</dd>
+</dl>
+<p class="sub">Analysis only, not financial advice. Signals can be wrong and past results do not predict future results.</p>
+</main>
+<div class="nb"><a href="./">Signals</a><a href="live.html">Scanner</a><a href="config.html">Config</a><a href="help.html" class="on">Help</a></div>
+</body>
+</html>

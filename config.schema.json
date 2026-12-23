@@ -1,0 +1,1219 @@
+{
+ "config_version": 2,
+ "profiles": {
+  "balanced": {},
+  "conservative": {
+   "signal_engine": {
+    "pre_score": 30,
+    "good_score": 50,
+    "great_score": 70,
+    "min_confirm_layers": 4
+   },
+   "risk_management": {
+    "max_open": 4,
+    "max_same_side": 3,
+    "max_sl_pct": 3.0
+   },
+   "signal_quality": {
+    "min_score": 75,
+    "strong_score": 85,
+    "long_min_score": 75,
+    "short_min_score": 75
+   }
+  },
+  "aggressive": {
+   "signal_engine": {
+    "pre_score": 20,
+    "good_score": 35,
+    "great_score": 55,
+    "min_confirm_layers": 2
+   },
+   "risk_management": {
+    "max_open": 8,
+    "max_same_side": 5,
+    "max_sl_pct": 5.0
+   },
+   "signal_quality": {
+    "min_score": 65,
+    "strong_score": 78,
+    "long_min_score": 65,
+    "short_min_score": 65
+   }
+  }
+ },
+ "settings": [
+  {
+   "path": "profile",
+   "kind": "enum",
+   "choices": [
+    "conservative",
+    "balanced",
+    "aggressive",
+    "custom"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "balanced",
+   "description": "Preset of thresholds. custom = no preset"
+  },
+  {
+   "path": "ui_mode",
+   "kind": "enum",
+   "choices": [
+    "basic",
+    "advanced",
+    "professional"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "basic",
+   "description": "How many settings the dashboard shows"
+  },
+  {
+   "path": "bot.name",
+   "kind": "str",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "",
+   "description": "Label added to every Telegram message"
+  },
+  {
+   "path": "bot.site_url",
+   "kind": "str",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "",
+   "description": "Dashboard address used in Telegram links (empty = automatic)"
+  },
+  {
+   "path": "timezone.display",
+   "kind": "tz",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "Asia/Karachi",
+   "description": "Timezone used for display"
+  },
+  {
+   "path": "scheduler.scan_interval_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 5,
+   "max": 1440,
+   "mode": "advanced",
+   "default": 5,
+   "description": "Intended scan interval. The real interval is the workflow cron (5 minutes at best)"
+  },
+  {
+   "path": "scheduler.quiet_hours_utc",
+   "kind": "list",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": [],
+   "description": "Hours (UTC) with no new signals, for example [[22, 6]]"
+  },
+  {
+   "path": "scheduler.expire_hours",
+   "kind": "int",
+   "choices": null,
+   "min": 1,
+   "max": 720,
+   "mode": "advanced",
+   "default": 72,
+   "description": "Close a trade as expired after this many hours"
+  },
+  {
+   "path": "market.top_n",
+   "kind": "int",
+   "choices": null,
+   "min": 10,
+   "max": 200,
+   "mode": "basic",
+   "default": 100,
+   "description": "How many top coins (by USDT volume) to scan"
+  },
+  {
+   "path": "market.max_deep",
+   "kind": "int",
+   "choices": null,
+   "min": 5,
+   "max": 100,
+   "mode": "advanced",
+   "default": 30,
+   "description": "Candidates given the deep multi-timeframe check per run"
+  },
+  {
+   "path": "trading.signals_enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": true,
+   "description": "Create new signals. Open trades are still monitored when off"
+  },
+  {
+   "path": "trading.trading_enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": false,
+   "description": "Exchange trading. NOT implemented: always forced off"
+  },
+  {
+   "path": "trading.mode",
+   "kind": "enum",
+   "choices": [
+    "paper",
+    "live"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "paper",
+   "description": "paper only: live trading is not implemented"
+  },
+  {
+   "path": "trading.sides",
+   "kind": "enum",
+   "choices": [
+    "both",
+    "buy",
+    "sell"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "both",
+   "description": "Which directions may produce signals"
+  },
+  {
+   "path": "risk_management.max_open",
+   "kind": "int",
+   "choices": null,
+   "min": 1,
+   "max": 30,
+   "mode": "basic",
+   "default": 6,
+   "description": "Maximum trades open at once"
+  },
+  {
+   "path": "risk_management.max_same_side",
+   "kind": "int",
+   "choices": null,
+   "min": 1,
+   "max": 30,
+   "mode": "basic",
+   "default": 4,
+   "description": "Maximum open trades in one direction"
+  },
+  {
+   "path": "risk_management.max_sl_pct",
+   "kind": "float",
+   "choices": null,
+   "min": 0.5,
+   "max": 15,
+   "mode": "basic",
+   "default": 4.0,
+   "description": "Skip setups whose stop is wider than this %"
+  },
+  {
+   "path": "risk_management.max_alerts_per_run",
+   "kind": "int",
+   "choices": null,
+   "min": 1,
+   "max": 50,
+   "mode": "advanced",
+   "default": 15,
+   "description": "Maximum new signals per run"
+  },
+  {
+   "path": "risk_management.cautious_mode.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "After a bad run only the strongest signals are allowed"
+  },
+  {
+   "path": "risk_management.cautious_mode.window",
+   "kind": "int",
+   "choices": null,
+   "min": 3,
+   "max": 100,
+   "mode": "professional",
+   "default": 10,
+   "description": "Closed trades looked at"
+  },
+  {
+   "path": "risk_management.cautious_mode.min_trades",
+   "kind": "int",
+   "choices": null,
+   "min": 3,
+   "max": 100,
+   "mode": "professional",
+   "default": 8,
+   "description": "Minimum closed trades before it can switch on"
+  },
+  {
+   "path": "risk_management.cautious_mode.max_win_rate",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 1,
+   "mode": "professional",
+   "default": 0.2,
+   "description": "Switch on at or below this win rate"
+  },
+  {
+   "path": "signal_engine.engine",
+   "kind": "enum",
+   "choices": [
+    "legacy",
+    "shadow",
+    "v2"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "legacy",
+   "description": "legacy = current logic, shadow = legacy decides and V2 is only recorded, v2 = V2 decides"
+  },
+  {
+   "path": "signal_engine.pre_score",
+   "kind": "int",
+   "choices": null,
+   "min": 5,
+   "max": 80,
+   "mode": "advanced",
+   "default": 25,
+   "description": "First-stage score needed for the deep check"
+  },
+  {
+   "path": "signal_engine.good_score",
+   "kind": "int",
+   "choices": null,
+   "min": 10,
+   "max": 95,
+   "mode": "basic",
+   "default": 40,
+   "description": "Final score for a GOOD signal"
+  },
+  {
+   "path": "signal_engine.great_score",
+   "kind": "int",
+   "choices": null,
+   "min": 10,
+   "max": 100,
+   "mode": "basic",
+   "default": 60,
+   "description": "Final score for a GREAT signal"
+  },
+  {
+   "path": "signal_engine.min_confirm_layers",
+   "kind": "int",
+   "choices": null,
+   "min": 1,
+   "max": 5,
+   "mode": "advanced",
+   "default": 3,
+   "description": "Timeframe layers that must agree"
+  },
+  {
+   "path": "signal_engine.require_daily_trend",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": false,
+   "description": "Skip signals the coin's own daily trend opposes"
+  },
+  {
+   "path": "signal_engine.btc_filter",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "BTC trend and relative-strength adjustment"
+  },
+  {
+   "path": "signal_quality.min_score",
+   "kind": "int",
+   "choices": null,
+   "min": 40,
+   "max": 95,
+   "mode": "basic",
+   "default": 70,
+   "description": "V2: reject below this score"
+  },
+  {
+   "path": "signal_quality.strong_score",
+   "kind": "int",
+   "choices": null,
+   "min": 50,
+   "max": 100,
+   "mode": "basic",
+   "default": 80,
+   "description": "V2: strong signal from this score"
+  },
+  {
+   "path": "signal_quality.long_min_score",
+   "kind": "int",
+   "choices": null,
+   "min": 40,
+   "max": 100,
+   "mode": "advanced",
+   "default": 70,
+   "description": "V2: minimum score for BUY"
+  },
+  {
+   "path": "signal_quality.short_min_score",
+   "kind": "int",
+   "choices": null,
+   "min": 40,
+   "max": 100,
+   "mode": "advanced",
+   "default": 70,
+   "description": "V2: minimum score for SELL"
+  },
+  {
+   "path": "signal_quality.min_rr",
+   "kind": "float",
+   "choices": null,
+   "min": 1,
+   "max": 4,
+   "mode": "advanced",
+   "default": 1.5,
+   "description": "V2: minimum reward to risk"
+  },
+  {
+   "path": "signal_quality.additional_confirmation.require_15m",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "professional",
+   "default": true,
+   "description": "V2: scores between min and strong need the 15m trend to agree"
+  },
+  {
+   "path": "signal_quality.additional_confirmation.require_5m",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "professional",
+   "default": true,
+   "description": "V2: ...and the 5m trend"
+  },
+  {
+   "path": "signal_quality.adx_min",
+   "kind": "float",
+   "choices": null,
+   "min": 5,
+   "max": 40,
+   "mode": "professional",
+   "default": 18,
+   "description": "V2 weak-trend filter: ADX below this is rejected"
+  },
+  {
+   "path": "signal_quality.low_volume_ratio",
+   "kind": "float",
+   "choices": null,
+   "min": 0.1,
+   "max": 1,
+   "mode": "professional",
+   "default": 0.5,
+   "description": "V2 low-volume filter: last candle volume below this share of average"
+  },
+  {
+   "path": "signal_quality.max_atr_pct",
+   "kind": "float",
+   "choices": null,
+   "min": 1,
+   "max": 15,
+   "mode": "professional",
+   "default": 6.0,
+   "description": "V2 high-volatility filter: ATR above this % of price"
+  },
+  {
+   "path": "exit_management.exit_mode",
+   "kind": "enum",
+   "choices": [
+    "atr",
+    "smc"
+   ],
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "atr",
+   "description": "atr = swing stop and fixed reward, smc = FVG / order block / swing levels"
+  },
+  {
+   "path": "exit_management.rr",
+   "kind": "float",
+   "choices": null,
+   "min": 1,
+   "max": 5,
+   "mode": "advanced",
+   "default": 2.0,
+   "description": "Reward to risk in atr mode"
+  },
+  {
+   "path": "exit_management.min_rr",
+   "kind": "float",
+   "choices": null,
+   "min": 1,
+   "max": 4,
+   "mode": "advanced",
+   "default": 1.5,
+   "description": "smc mode: minimum reward to risk"
+  },
+  {
+   "path": "exit_management.smc_buffer",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 2,
+   "mode": "professional",
+   "default": 0.4,
+   "description": "smc mode: stop buffer beyond the level (ATR)"
+  },
+  {
+   "path": "exit_management.tp_buffer",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 1,
+   "mode": "professional",
+   "default": 0.15,
+   "description": "smc mode: target distance before the level (ATR)"
+  },
+  {
+   "path": "logging.keep_deliveries",
+   "kind": "int",
+   "choices": null,
+   "min": 10,
+   "max": 500,
+   "mode": "professional",
+   "default": 100,
+   "description": "Telegram deliveries remembered for the dashboard"
+  },
+  {
+   "path": "alerts.signals.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": true,
+   "description": "Send signals alerts"
+  },
+  {
+   "path": "alerts.signals.bot",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_TOKEN",
+   "description": "Name of the GitHub secret holding the bot token"
+  },
+  {
+   "path": "alerts.signals.chat",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_CHAT_ID",
+   "description": "Name of the GitHub secret holding the chat id"
+  },
+  {
+   "path": "alerts.signals.retries",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 5,
+   "mode": "professional",
+   "default": 2,
+   "description": "Retries when Telegram fails"
+  },
+  {
+   "path": "alerts.signals.cooldown_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 1440,
+   "mode": "professional",
+   "default": 0,
+   "description": "Do not repeat an identical message within this time"
+  },
+  {
+   "path": "alerts.trade_close.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": true,
+   "description": "Send trade close alerts"
+  },
+  {
+   "path": "alerts.trade_close.bot",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_TOKEN",
+   "description": "Name of the GitHub secret holding the bot token"
+  },
+  {
+   "path": "alerts.trade_close.chat",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_CHAT_ID",
+   "description": "Name of the GitHub secret holding the chat id"
+  },
+  {
+   "path": "alerts.trade_close.retries",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 5,
+   "mode": "professional",
+   "default": 2,
+   "description": "Retries when Telegram fails"
+  },
+  {
+   "path": "alerts.trade_close.cooldown_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 1440,
+   "mode": "professional",
+   "default": 0,
+   "description": "Do not repeat an identical message within this time"
+  },
+  {
+   "path": "alerts.status.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": true,
+   "description": "Send status alerts"
+  },
+  {
+   "path": "alerts.status.bot",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_STATUS_TOKEN",
+   "description": "Name of the GitHub secret holding the bot token"
+  },
+  {
+   "path": "alerts.status.chat",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_STATUS_CHAT_ID",
+   "description": "Name of the GitHub secret holding the chat id"
+  },
+  {
+   "path": "alerts.status.retries",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 5,
+   "mode": "professional",
+   "default": 2,
+   "description": "Retries when Telegram fails"
+  },
+  {
+   "path": "alerts.status.cooldown_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 1440,
+   "mode": "professional",
+   "default": 0,
+   "description": "Do not repeat an identical message within this time"
+  },
+  {
+   "path": "alerts.daily_summary.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": true,
+   "description": "Send daily summary alerts"
+  },
+  {
+   "path": "alerts.daily_summary.bot",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_STATUS_TOKEN",
+   "description": "Name of the GitHub secret holding the bot token"
+  },
+  {
+   "path": "alerts.daily_summary.chat",
+   "kind": "secret",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": "TELEGRAM_STATUS_CHAT_ID",
+   "description": "Name of the GitHub secret holding the chat id"
+  },
+  {
+   "path": "alerts.daily_summary.retries",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 5,
+   "mode": "professional",
+   "default": 2,
+   "description": "Retries when Telegram fails"
+  },
+  {
+   "path": "alerts.daily_summary.cooldown_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 1440,
+   "mode": "professional",
+   "default": 0,
+   "description": "Do not repeat an identical message within this time"
+  },
+  {
+   "path": "alerts.status.interval_minutes",
+   "kind": "int",
+   "choices": null,
+   "min": 5,
+   "max": 1440,
+   "mode": "basic",
+   "default": 120,
+   "description": "Minutes between status alerts"
+  },
+  {
+   "path": "alerts.daily_summary.time",
+   "kind": "time",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "22:00",
+   "description": "Daily summary time, HH:MM"
+  },
+  {
+   "path": "alerts.daily_summary.timezone",
+   "kind": "tz",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "basic",
+   "default": "Asia/Karachi",
+   "description": "Timezone of the daily summary time"
+  },
+  {
+   "path": "signal_quality.weights.htf",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 20,
+   "description": "V2 weight: htf"
+  },
+  {
+   "path": "signal_quality.weights.structure",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 20,
+   "description": "V2 weight: structure"
+  },
+  {
+   "path": "signal_quality.weights.entry",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 15,
+   "description": "V2 weight: entry"
+  },
+  {
+   "path": "signal_quality.weights.volume",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 10,
+   "description": "V2 weight: volume"
+  },
+  {
+   "path": "signal_quality.weights.momentum",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 10,
+   "description": "V2 weight: momentum"
+  },
+  {
+   "path": "signal_quality.weights.smc",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 15,
+   "description": "V2 weight: smc"
+  },
+  {
+   "path": "signal_quality.weights.rr",
+   "kind": "int",
+   "choices": null,
+   "min": 0,
+   "max": 40,
+   "mode": "professional",
+   "default": 10,
+   "description": "V2 weight: rr"
+  },
+  {
+   "path": "signal_quality.filters.weak_trend",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: weak trend"
+  },
+  {
+   "path": "signal_quality.filters.sideways",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: sideways"
+  },
+  {
+   "path": "signal_quality.filters.low_volume",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: low volume"
+  },
+  {
+   "path": "signal_quality.filters.high_volatility",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: high volatility"
+  },
+  {
+   "path": "signal_quality.filters.conflicting_indicators",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: conflicting indicators"
+  },
+  {
+   "path": "signal_quality.filters.min_rr",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: min rr"
+  },
+  {
+   "path": "signal_quality.filters.htf_ltf_conflict",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "V2 filter: htf ltf conflict"
+  },
+  {
+   "path": "signal_quality.filters.news_event",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": false,
+   "description": "V2 filter: news event"
+  },
+  {
+   "path": "concepts.rsi.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the rsi concept in the score"
+  },
+  {
+   "path": "concepts.rsi.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for rsi"
+  },
+  {
+   "path": "concepts.macd.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the macd concept in the score"
+  },
+  {
+   "path": "concepts.macd.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for macd"
+  },
+  {
+   "path": "concepts.divergence.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the divergence concept in the score"
+  },
+  {
+   "path": "concepts.divergence.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for divergence"
+  },
+  {
+   "path": "concepts.ema_trend.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the ema trend concept in the score"
+  },
+  {
+   "path": "concepts.ema_trend.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for ema trend"
+  },
+  {
+   "path": "concepts.cross.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the cross concept in the score"
+  },
+  {
+   "path": "concepts.cross.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for cross"
+  },
+  {
+   "path": "concepts.trendline.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the trendline concept in the score"
+  },
+  {
+   "path": "concepts.trendline.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for trendline"
+  },
+  {
+   "path": "concepts.bollinger.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the bollinger concept in the score"
+  },
+  {
+   "path": "concepts.bollinger.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for bollinger"
+  },
+  {
+   "path": "concepts.support_resistance.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the support resistance concept in the score"
+  },
+  {
+   "path": "concepts.support_resistance.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for support resistance"
+  },
+  {
+   "path": "concepts.volume.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the volume concept in the score"
+  },
+  {
+   "path": "concepts.volume.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for volume"
+  },
+  {
+   "path": "concepts.taker_ratio.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the taker ratio concept in the score"
+  },
+  {
+   "path": "concepts.taker_ratio.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for taker ratio"
+  },
+  {
+   "path": "concepts.candle_patterns.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the candle patterns concept in the score"
+  },
+  {
+   "path": "concepts.candle_patterns.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for candle patterns"
+  },
+  {
+   "path": "concepts.liquidity_sweep.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the liquidity sweep concept in the score"
+  },
+  {
+   "path": "concepts.liquidity_sweep.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for liquidity sweep"
+  },
+  {
+   "path": "concepts.bos_choch.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the bos choch concept in the score"
+  },
+  {
+   "path": "concepts.bos_choch.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for bos choch"
+  },
+  {
+   "path": "concepts.fvg.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the fvg concept in the score"
+  },
+  {
+   "path": "concepts.fvg.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for fvg"
+  },
+  {
+   "path": "concepts.order_block.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the order block concept in the score"
+  },
+  {
+   "path": "concepts.order_block.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for order block"
+  },
+  {
+   "path": "concepts.premium_discount.enabled",
+   "kind": "bool",
+   "choices": null,
+   "min": null,
+   "max": null,
+   "mode": "advanced",
+   "default": true,
+   "description": "Use the premium discount concept in the score"
+  },
+  {
+   "path": "concepts.premium_discount.weight",
+   "kind": "float",
+   "choices": null,
+   "min": 0,
+   "max": 3,
+   "mode": "professional",
+   "default": 1.0,
+   "description": "Score multiplier for premium discount"
+  }
+ ]
+}

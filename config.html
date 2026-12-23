@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1620">
+<title>Config Center · JTech</title>
+<style>
+:root{--bg:#edf0f3;--pn:#fff;--ink:#16202e;--mut:#667385;--ln:#d5dbe3;--pos:#0e8a86;--neg:#c2432f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1620;--pn:#17212e;--ink:#e8edf3;--mut:#93a1b3;--ln:#263344;--pos:#35c4be;--neg:#f0705b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 90px}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font:700 21px/1.2 Georgia,serif;margin:0 0 2px}.sub,.note{color:var(--mut);font-size:12.5px}
+a{color:var(--pos)}
+.bx{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:8px 0}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+button{font-weight:600;cursor:pointer}button.go{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+details{background:var(--pn);border:1px solid var(--ln);border-radius:10px;margin:8px 0;padding:2px 14px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;text-transform:capitalize}
+.set{padding:9px 0;border-top:1px solid var(--ln)}.set:first-of-type{border-top:0}
+.set label{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.set .d{color:var(--mut);font-size:12px;margin:2px 0 0}
+.set input[type=number],.set input[type=text],.set select{width:150px}
+.chg{border-left:4px solid var(--pos);padding-left:8px}.bad{border-left:4px solid var(--neg);padding-left:8px}
+.err{color:var(--neg);font-size:12.5px}.ok{color:var(--pos)}
+textarea{width:100%;height:180px;font:12.5px ui-monospace,Menlo,monospace}
+ul{margin:4px 0;padding-left:18px}
+.nb{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}.nb a{flex:1;text-align:center;padding:12px 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px}.nb a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Config Center</h1>
+<p class="sub">Change settings here, check them, then copy the result into <code>config.json</code> on GitHub. This page never stores a token or a secret, so it cannot write the file for you.</p>
+<div class="bx" id="status">Loading…</div>
+<div class="bx">
+ <div class="row"><label>Show <select id="mode"><option value="basic">Basic settings</option><option value="advanced">Advanced settings</option><option value="professional">Professional settings (all)</option></select></label></div>
+ <div class="row" id="profiles"></div>
+ <p class="note">A profile fills the draft with a preset. Your own values still win in config.json.</p>
+</div>
+<div id="form"></div>
+<div class="bx">
+ <div class="row"><button id="vb">Validate</button><button id="pb">Preview changes</button><button id="gb" class="go">Generate config.json</button><button id="db">Discard draft</button></div>
+ <div id="out"></div>
+</div>
+</main>
+<div class="nb"><a href="./">Signals</a><a href="live.html">Scanner</a><a href="config.html" class="on">Config</a><a href="help.html">Help</a></div>
+<script>
+const H=location.hostname.endsWith(".github.io"),seg=location.pathname.split("/")[1]||"";
+const REPO=H&&seg&&!seg.includes(".")?location.hostname.split(".")[0]+"/"+seg:"zaghamullah/crypto-signals1";
+const $=q=>document.querySelector(q),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RANK={basic:0,advanced:1,professional:2};
+let SCH,EFF={},CUR={},DASH=null;
+
+function flat(o,p=""){let r={};for(const k in o){const v=o[k],key=p+k;if(v&&typeof v==="object"&&!Array.isArray(v))Object.assign(r,flat(v,key+"."));else r[key]=v}return r}
+function nest(f){const o={};for(const k in f){const ps=k.split(".");let d=o;ps.slice(0,-1).forEach(p=>d=d[p]=d[p]||{});d[ps[ps.length-1]]=f[k]}return o}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const SECRET=/^[A-Z][A-Z0-9_]{2,60}$/,TIME=/^([01]\d|2[0-3]):[0-5]\d$/;
+
+function check(s,v){
+  const k=s.kind;
+  if(k==="bool")return typeof v==="boolean"?null:"must be on or off";
+  if(k==="int"||k==="float"){if(typeof v!=="number"||isNaN(v))return "must be a number";if(k==="int"&&!Number.isInteger(v))return "must be a whole number";return v>=s.min&&v<=s.max?null:`must be between ${s.min} and ${s.max}`}
+  if(k==="enum")return s.choices.includes(v)?null:"choose one of "+s.choices.join(", ");
+  if(k==="secret")return SECRET.test(v)?null:"a secret NAME such as TELEGRAM_TOKEN (capitals, digits, _)";
+  if(k==="time")return TIME.test(v)?null:"HH:MM, for example 22:00";
+  if(k==="tz"){try{new Intl.DateTimeFormat("en",{timeZone:v});return null}catch(x){return v==="UTC"?null:"unknown timezone"}}
+  if(k==="str")return typeof v==="string"&&v.length<=s.max?null:`text up to ${s.max} characters`;
+  if(k==="list")return Array.isArray(v)&&v.every(x=>Array.isArray(x)&&x.length===2&&x.every(n=>Number.isInteger(n)&&n>=0&&n<=24))?null:"looks like [[22, 6]]";
+  return null;
+}
+function problems(){const out={};for(const s of SCH.settings){const m=check(s,CUR[s.path]);if(m)out[s.path]=m}
+  const w=SCH.settings.filter(s=>s.path.startsWith("signal_quality.weights.")).reduce((a,s)=>a+(CUR[s.path]||0),0);
+  if(w!==100)out["signal_quality.weights"]=`V2 weights add up to ${w}; they are scaled to 100`;return out}
+function changes(){return SCH.settings.filter(s=>!same(CUR[s.path],EFF[s.path])).map(s=>s.path)}
+function generate(){const f={};for(const s of SCH.settings)if(!same(CUR[s.path],s.default))f[s.path]=CUR[s.path];return {config_version:SCH.config_version,...nest(f)}}
+
+function control(s){
+  const v=CUR[s.path],id="c_"+s.path.replace(/\W/g,"_");
+  if(s.kind==="bool")return `<input type="checkbox" id="${id}" ${v?"checked":""}>`;
+  if(s.kind==="enum")return `<select id="${id}">${s.choices.map(c=>`<option ${c===v?"selected":""}>${c}</option>`).join("")}</select>`;
+  if(s.kind==="int"||s.kind==="float")return `<input type="number" id="${id}" value="${v}" min="${s.min}" max="${s.max}" step="${s.kind==="int"?1:"any"}">`;
+  return `<input type="text" id="${id}" value="${e(s.kind==="list"?JSON.stringify(v):v)}">`;
+}
+function draw(){
+  const mode=$("#mode").value,groups={};
+  SCH.settings.filter(s=>RANK[s.mode]<=RANK[mode]).forEach(s=>(groups[s.path.split(".")[0]]=groups[s.path.split(".")[0]]||[]).push(s));
+  const pr=problems(),ch=new Set(changes());
+  $("#form").innerHTML=Object.entries(groups).map(([g,list])=>`<details ${["trading","signal_engine","alerts"].includes(g)?"open":""}><summary>${g.replace(/_/g," ")} (${list.length})</summary>`+list.map(s=>{
+    const cls=pr[s.path]?"bad":ch.has(s.path)?"chg":"";
+    return `<div class="set ${cls}" data-p="${s.path}"><label><span>${s.path.split(".").slice(1).join(" › ")||s.path}</span>${control(s)}</label><div class="d">${e(s.description)} · default ${e(JSON.stringify(s.default))}</div>${pr[s.path]?`<div class="err">${e(pr[s.path])}</div>`:""}</div>`}).join("")+`</details>`).join("");
+  document.querySelectorAll(".set").forEach(div=>{const s=SCH.settings.find(x=>x.path===div.dataset.p),el=div.querySelector("input,select");
+    el.onchange=()=>{let v;if(s.kind==="bool")v=el.checked;else if(s.kind==="int"||s.kind==="float")v=el.value===""?NaN:Number(el.value);else if(s.kind==="list"){try{v=JSON.parse(el.value)}catch(x){v=null}}else v=el.value;
+      CUR[s.path]=v;try{localStorage.setItem("cfgdraft",JSON.stringify(CUR))}catch(x){};const sc=scrollY;draw();scrollTo(0,sc)}});
+}
+function show(html){$("#out").innerHTML=html}
+$("#vb").onclick=()=>{const p=problems(),n=Object.keys(p).length;show(n?`<p class="err">${n} problem(s):</p><ul>${Object.entries(p).map(([k,m])=>`<li>${e(k)}: ${e(m)}</li>`).join("")}</ul>`:'<p class="ok">All values are valid.</p>');draw()};
+$("#pb").onclick=()=>{const c=changes();show(c.length?`<p>${c.length} change(s) from the live configuration:</p><ul>${c.map(k=>`<li>${e(k)}: ${e(JSON.stringify(EFF[k]))} → <b>${e(JSON.stringify(CUR[k]))}</b></li>`).join("")}</ul>`:"<p>No changes. The draft equals the live configuration.</p>")};
+$("#gb").onclick=()=>{const p=problems(),hard=Object.keys(p).filter(k=>k!=="signal_quality.weights");
+  if(hard.length){show(`<p class="err">Fix ${hard.length} problem(s) first (use Validate).</p>`);return}
+  const txt=JSON.stringify(generate(),null,2);
+  show(`<p><b>Step 1.</b> Copy this text. <b>Step 2.</b> Open the GitHub editor, replace everything, and commit.</p><textarea id="gen" readonly>${e(txt)}</textarea>
+  <div class="row"><button id="cp" class="go">Copy</button><a href="https://github.com/${REPO}/edit/main/config.json"><button>Open GitHub editor</button></a><a href="https://github.com/${REPO}/commits/main/config.json"><button>History / rollback</button></a></div>
+  <p class="note">Rollback: open History, pick an older version, tap Raw, copy it, and paste it into the editor. The bot applies the new file on its next run and tells you in Telegram if anything in it is wrong.</p>`);
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("#cp").textContent="Copied"}catch(x){$("#gen").select()}}};
+$("#db").onclick=()=>{CUR={...EFF};try{localStorage.removeItem("cfgdraft")}catch(x){};show("<p>Draft discarded.</p>");draw()};
+
+async function init(){
+  try{SCH=await (await fetch("config.schema.json?t="+Date.now())).json()}catch(x){$("#status").innerHTML='<span class="err">Could not load config.schema.json. Is it in the repository?</span>';return}
+  const def={};SCH.settings.forEach(s=>def[s.path]=s.default);EFF={...def};
+  try{DASH=await (await fetch(`https://raw.githubusercontent.com/${REPO}/data/dashboard.json?t=${Date.now()}`)).json();
+    if(DASH.config&&DASH.config.effective)Object.assign(EFF,Object.fromEntries(Object.entries(flat(DASH.config.effective)).filter(([k])=>k in def)))}catch(x){}
+  CUR={...EFF};try{const d=JSON.parse(localStorage.getItem("cfgdraft")||"null");if(d)Object.keys(d).forEach(k=>{if(k in def)CUR[k]=d[k]})}catch(x){}
+  const c=DASH&&DASH.config;
+  $("#status").innerHTML=c?`<b class="${c.ok?"ok":"err"}">${c.ok?"Live configuration is valid":c.errors.length+" problem(s) in the live config.json"}</b> · profile ${e(c.profile)} · source ${e(c.source)} · version ${e(c.hash)}
+    ${c.errors.length?`<ul>${c.errors.map(x=>`<li class="err">${e(x)}</li>`).join("")}</ul>`:""}${c.warnings.length?`<ul>${c.warnings.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}
+    ${(c.history||[]).length?`<details style="margin:6px 0 0"><summary>Recent configuration versions</summary>${c.history.slice().reverse().map(h=>`<div class="note">${new Date(h.at*1e3).toLocaleString()} · ${e(h.hash)} · ${e((h.changed||[]).join(", "))}</div>`).join("")}</details>`:""}`
+    :'Live configuration not available yet (run the bot once). Showing the defaults.';
+  $("#mode").value=localStorage.getItem("cfgmode")||(EFF.ui_mode||"basic");$("#mode").onchange=()=>{try{localStorage.setItem("cfgmode",$("#mode").value)}catch(x){};draw()};
+  $("#profiles").innerHTML=Object.keys(SCH.profiles).map(p=>`<button data-p="${p}">${p}</button>`).join("");
+  document.querySelectorAll("#profiles button").forEach(b=>b.onclick=()=>{const o=flat(SCH.profiles[b.dataset.p]),touched=new Set(Object.values(SCH.profiles).flatMap(x=>Object.keys(flat(x))));SCH.settings.forEach(s=>{if(touched.has(s.path))CUR[s.path]=s.path in o?o[s.path]:s.default});CUR.profile=b.dataset.p;draw();show(`<p>Preset <b>${b.dataset.p}</b> applied to the draft. Review it with Preview changes.</p>`)});
+  draw();
+}
+if(typeof document!=="undefined"&&document.querySelector("#form"))init();
+</script>
+</body>
+</html>
