@@ -7,7 +7,7 @@
     "site_url": ""
   },
   "signal_engine": {
-    "engine": "legacy"
+    "engine": "shadow"
   },
   "trading": {
     "signals_enabled": true,
