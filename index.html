@@ -32,7 +32,7 @@ h2{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
 .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .r1 b{font-size:16px}.r2{color:var(--mut);font-size:12.5px;margin-top:3px}
 .tag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:6px;border:1px solid currentColor}
-.tag.buy{color:var(--pos)}.tag.sell{color:var(--neg)}.tag.GREAT{color:var(--gold)}.tag.GOOD{color:var(--mut)}
+.tag.buy{color:var(--pos)}.tag.sell{color:var(--neg)}.tag.GREAT{color:var(--gold)}.tag.GOOD{color:var(--mut)}.tag.LIVE{color:var(--neg)}
 .ps{color:var(--pos)}.nt{color:var(--neg)}
 .bar{height:7px;background:var(--ln);border-radius:4px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--pos)}.bar.sell i{background:var(--neg)}
@@ -59,6 +59,11 @@ canvas{width:100%;height:250px;background:var(--pn);border:1px solid var(--ln);b
 ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
 .note{color:var(--mut);font-size:12px;margin-top:14px}
 .nb{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}.nb a{flex:1;text-align:center;padding:12px 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px}.nb a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+.add-btn{background:var(--pos);color:#fff;border:none;border-radius:4px;padding:3px 8px;font-size:11px;cursor:pointer;font-weight:600;margin-left:6px}
+.add-btn:hover{opacity:0.85}
+.trade-link{color:var(--pos);text-decoration:none;font-size:11px;margin-left:6px;font-weight:600}
+.trade-link:hover{text-decoration:underline}
+.refresh-info{font-size:11px;color:var(--mut);text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -73,13 +78,56 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
 <script>
 const seg=location.pathname.split("/")[1]||"",REPO=location.hostname.endsWith(".github.io")&&seg&&!seg.includes(".")?location.hostname.split(".")[0]+"/"+seg:"zaghamullah/crypto-signals1",BR="data";
 const URLS=[`https://raw.githubusercontent.com/${REPO}/${BR}/dashboard.json`,`https://raw.githubusercontent.com/${REPO}/main/dashboard.json`];
-let D,tab="sig",tf="1h",cur=null;
+let D,tab="sig",tf="1h",cur=null,LIVE_DATA=null,LIVE_TIME=0;
 const $=q=>document.querySelector(q);
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const f=p=>p>=1000?p.toLocaleString("en",{maximumFractionDigits:2}):p>=1?p.toFixed(4):p>=.01?p.toFixed(5):p.toFixed(8);
 const pc=(a,b)=>(a-b)/b*100,sg=n=>(n>0?"+":"")+n.toFixed(2)+"%",nm=s=>s.replace(/USDT$/,"");
 const ago=t=>{const m=Math.round((Date.now()/1e3-t)/60);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ======================= 🔴 LIVE MARKET (Direct Binance) =======================
+async function fetchLiveMarket(){
+  try{
+    const r=await fetch("https://api.binance.com/api/v3/ticker/24hr");
+    if(!r.ok) return null;
+    const all=await r.json();
+    const ST=new Set(["USDC","FDUSD","TUSD","USDP","DAI","BUSD","USDE","USD1","XUSD","PYUSD","EUR","AEUR","EURI","UST","USDS","BFUSD","RLUSD","WBTC","WBETH","WETH","BTCB","EURUSDT","GBPUSDT","AUDUSDT","JPYUSDT"]);
+    const rows=all.filter(t=>t.symbol.endsWith("USDT")&&!ST.has(t.symbol.slice(0,-4))&&parseFloat(t.quoteVolume)>5000000)
+      .map(t=>({s:t.symbol,p:parseFloat(t.lastPrice),c:parseFloat(t.priceChangePercent),v:parseFloat(t.quoteVolume),h:parseFloat(t.highPrice),l:parseFloat(t.lowPrice)}));
+    rows.sort((a,b)=>Math.abs(b.c)-Math.abs(a.c));
+    LIVE_DATA={t:Date.now(),rows:rows.slice(0,40)};
+    LIVE_TIME=Date.now();
+    if(tab==="live") render();
+    return LIVE_DATA;
+  }catch(e){return null;}
+}
+
+function calculateLiveSignal(coin){
+  const change=coin.c;
+  const volatility=((coin.h-coin.l)/coin.l)*100;
+  const strength=Math.abs(change);
+  let side=null, confidence=0, reason="";
+  if(change>3 && volatility>5){
+    side="BUY"; confidence=Math.min(95, strength*2+volatility);
+    reason=`Strong momentum +${change.toFixed(1)}%`;
+  }else if(change<-3 && volatility>5){
+    side="SELL"; confidence=Math.min(95, strength*2+volatility);
+    reason=`Strong drop ${change.toFixed(1)}%`;
+  }else if(change>1.5 && coin.v>50000000){
+    side="BUY"; confidence=strength*1.5;
+    reason=`Moderate bullish + volume`;
+  }else if(change<-1.5 && coin.v>50000000){
+    side="SELL"; confidence=strength*1.5;
+    reason=`Moderate bearish + volume`;
+  }
+  if(!side) return null;
+  const entry=coin.p;
+  const slPct=1.5, tpPct=3.0;
+  const sl=side==="BUY"?entry*(1-slPct/100):entry*(1+slPct/100);
+  const tp=side==="BUY"?entry*(1+tpPct/100):entry*(1-tpPct/100);
+  return {sym:coin.s, side, entry, sl, tp, confidence:Math.round(confidence), change:change, reason, volume:coin.v, high:coin.h, low:coin.l};
+}
 
 async function load(){
   const errs=[];
@@ -91,6 +139,7 @@ async function load(){
 
 function fng(v){return v<=25?"Extreme fear":v<=45?"Fear":v<=55?"Neutral":v<=75?"Greed":"Extreme greed"}
 function render(){
+  if(tab==="live"){renderLive();return;}
   $("#upd").textContent=`Updated ${ago(D.t)} · ${D.interval} setups on closed candles`;
   const m=D.macro||{},ch=[];
   if(D.mode&&D.mode.cautious)ch.push(`Cautious mode: only GREAT signals (last ${D.mode.n} trades: ${D.mode.wins} won)`);
@@ -99,11 +148,48 @@ function render(){
   if(D.trading&&!D.trading.signals_enabled)ch.push("Signals switched off");
   if(D.config&&!D.config.ok)ch.push(`Config: ${D.config.errors.length} problem(s), see Config page`);
   ch.push("Paper signals only");
-  if(m.fng!=null)ch.push(`Fear &amp; Greed ${m.fng} (${fng(m.fng)})`);
+  if(m.fng!=null)ch.push(`Fear & Greed ${m.fng} (${fng(m.fng)})`);
   if(m.epu_z!=null)ch.push(`Policy uncertainty ${m.epu_z>=1.5?"high":m.epu_z<=-1?"low":"normal"} (z ${m.epu_z.toFixed(1)})`);
   $("#chips").innerHTML=ch.map(x=>`<span class="chip">${x}</span>`).join("");
-  $("#app").innerHTML=health()+stats()+`<nav>${[["sig","Signals"],["mkt","Market"],["his","History"]].map(([k,l])=>`<button data-t="${k}" class="${tab==k?"on":""}">${l}</button>`).join("")}</nav>`+(tab=="sig"?sig():tab=="mkt"?mkt():his());
+  $("#app").innerHTML=health()+stats()+`<nav>${[["sig","Signals"],["live","🔴 Live"],["mkt","Market"],["his","History"]].map(([k,l])=>`<button data-t="${k}" class="${tab==k?"on":""}">${l}</button>`).join("")}</nav>`+(tab=="sig"?sig():tab=="mkt"?mkt():his());
   if(tab=="his")drawEq();
+}
+
+function renderLive(){
+  if(!LIVE_DATA){
+    $("#app").innerHTML='<h2>🔴 Live Market Signals</h2><p class="empty">Loading live data from Binance…</p>';
+    return;
+  }
+  const age=Math.round((Date.now()-LIVE_TIME)/1000);
+  const signals=LIVE_DATA.rows.map(calculateLiveSignal).filter(s=>s!==null).sort((a,b)=>b.confidence-a.confidence);
+  const up=LIVE_DATA.rows.filter(x=>x.c>0).length;
+  const dn=LIVE_DATA.rows.filter(x=>x.c<0).length;
+  const list=signals.map(s=>{
+    const buy=s.side==="BUY";
+    return `<button class="row ${buy?"buy":"sell"}" onclick="addLiveSignal('${s.sym}','${s.side}',${s.entry},${s.sl},${s.tp})">
+      <div class="r1"><span><b>${nm(s.sym)}</b><span class="tag ${buy?"buy":"sell"}">${s.side}</span><span class="tag LIVE">LIVE</span></span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <b class="${buy?"ps":"nt"}">${sg(s.change)}</b>
+        <button class="add-btn" onclick="event.stopPropagation();addLiveSignal('${s.sym}','${s.side}',${s.entry},${s.sl},${s.tp})">Add</button>
+      </div></div>
+      <div class="r2">Entry ${f(s.entry)} · Stop ${f(s.sl)} · Target ${f(s.tp)} · Confidence ${s.confidence}%</div>
+      <div class="r2">⚡ ${s.reason}</div>
+    </button>`;
+  }).join("");
+  $("#upd").textContent=`Live · Updated ${age}s ago · ${signals.length} signals from ${LIVE_DATA.rows.length} coins`;
+  $("#chips").innerHTML=`<span class="chip">🟢 ${up} up</span><span class="chip">🔴 ${dn} down</span><span class="chip">⚡ Direct Binance</span><span class="chip">🔄 30s refresh</span>`;
+  $("#app").innerHTML=`<h2>🔴 Live Market Signals (${signals.length} active)</h2>
+  <p class="note" style="margin-bottom:12px">⚡ Signals from real-time Binance data. Click "Add" to add to your bot records. Entry/SL/TP auto-calculated with 1:2 ratio.</p>
+  ${list||'<p class="empty">No strong signals right now. Market is quiet.</p>'}
+  <p class="refresh-info">Next refresh in ${Math.max(0,30-age)}s</p>`;
+}
+
+function addLiveSignal(sym,side,entry,sl,tp){
+  if(confirm(`Add ${sym} ${side} to your records?\nEntry: ${entry}\nSL: ${sl}\nTP: ${tp}`)){
+    // Here you would call your GitHub API to add the signal
+    alert(`Signal added! (Connect to your GitHub API to save)`);
+    // Example: call your manual_action workflow
+  }
 }
 
 function health(){
@@ -139,7 +225,7 @@ function sig(){
 function mkt(){
   return `<h2>All ${D.coins.length} scanned coins · 1h score as % of maximum (88)</h2>`+[...D.coins].sort((a,b)=>Math.abs(b.sc)-Math.abs(a.sc)).map(c=>{
     const p=Math.round(Math.abs(c.sc)/88*100),buy=c.sc>=0;
-    return `<button class="row ${buy?"buy":"sell"}" data-s="${c.s}"><div class="r1"><span><b>${nm(c.s)}</b> <span class="r2">${f(c.p)}</span></span><b class="${buy?"ps":"nt"}">${buy?"Bullish":"Bearish"} ${p}%</b></div><div class="bar ${buy?"":"sell"}"><i style="width:${p}%"></i></div></button>`}).join("");
+    return `<button class="row ${buy?"buy":"sell"}" data-s="${c.s}"><div class="r1"><span><b>${nm(c.s)}</b> <span class="r2">${f(c.p)}</span><a href="https://www.binance.com/en/trade/${c.s}" target="_blank" class="trade-link" onclick="event.stopPropagation()">🔗 Trade</a></span><b class="${buy?"ps":"nt"}">${buy?"Bullish":"Bearish"} ${p}%</b></div><div class="bar ${buy?"":"sell"}"><i style="width:${p}%"></i></div></button>`}).join("");
 }
 
 function perf(){
@@ -165,7 +251,7 @@ function his(){
   const h=[...D.history].reverse();
   if(!h.length)return '<p class="empty">No closed trades yet. Results appear here when a stop-loss or target is hit.</p>';
   const ic={tp:"Target hit",sl:"Stop hit",exp:"Expired"};
-  return perf()+v2card()+h.map(t=>`<div class="row ${t.side=="BUY"?"buy":"sell"}"><div class="r1"><span><b>${nm(t.sym)}</b><span class="tag ${t.side=="BUY"?"buy":"sell"}">${t.side}</span><span class="tag ${t.grade}">${t.grade||""}</span></span><b class="${t.pnl<0?"nt":"ps"}">${sg(t.pnl)}</b></div>
+  return perf()+v2card()+h.map(t=>`<div class="row ${t.side=="BUY"?"buy":"sell"}"><div class="r1"><span><b>${nm(t.sym)}</b><span class="tag ${t.side=="BUY"?"buy":"sell"}">${t.side}</span><span class="tag ${t.grade}">${t.grade||""}</span><a href="https://www.binance.com/en/trade/${t.sym}" target="_blank" class="trade-link" onclick="event.stopPropagation()">🔗 Trade</a></span><b class="${t.pnl<0?"nt":"ps"}">${sg(t.pnl)}</b></div>
   <div class="r2">${ic[t.result]} · best move in favor ${sg(t.mfe||0)}${t.score?` · score ${t.score}%`:""} · ${ago(t.closed)}</div></div>`).join("");
 }
 
@@ -237,7 +323,10 @@ document.addEventListener("click",ev=>{
   else if(b.dataset.f){tf=b.dataset.f;sheet(cur)}
   else if(b.dataset.x){$("#sh").hidden=true;cur=null;document.body.style.overflow=""}
 });
-load();setInterval(()=>{if(!cur)load()},60000);
+load();
+fetchLiveMarket();
+setInterval(()=>{if(!cur)load()},60000);
+setInterval(()=>{if(tab==="live")fetchLiveMarket()},30000);
 </script>
 </body>
 </html>
