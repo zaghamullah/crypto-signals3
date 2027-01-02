@@ -1,0 +1,1236 @@
+{
+ "alert_last": {
+  "daily_summary": [
+   "d9954f77978d",
+   1798822870.23435
+  ],
+  "signals": [
+   "d809b7d735ff",
+   1798380064.414559
+  ],
+  "status": [
+   "d50ca8698369",
+   1798890352.722122
+  ],
+  "trade_close": [
+   "457bfeac839b",
+   1798428324.0863554
+  ]
+ },
+ "closed_hour": 0,
+ "daily": "2027-01-01",
+ "deliveries": [
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798308067
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798315558
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798323047
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798330249
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798337752
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798345258
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798352738
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798359949
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798360235
+  },
+  {
+   "e": "",
+   "k": "signals",
+   "ok": true,
+   "t": 1798360253
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798360830
+  },
+  {
+   "e": "",
+   "k": "signals",
+   "ok": true,
+   "t": 1798360847
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798362324
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798367454
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798374659
+  },
+  {
+   "e": "",
+   "k": "signals",
+   "ok": true,
+   "t": 1798376466
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798378526
+  },
+  {
+   "e": "",
+   "k": "signals",
+   "ok": true,
+   "t": 1798378544
+  },
+  {
+   "e": "",
+   "k": "signals",
+   "ok": true,
+   "t": 1798380064
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798381873
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798389354
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798390872
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798395352
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798396561
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798404056
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798410925
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798411264
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798413028
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798414243
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798418681
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798425964
+  },
+  {
+   "e": "",
+   "k": "trade_close",
+   "ok": true,
+   "t": 1798428324
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798433446
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798440649
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798448164
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798455664
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798462866
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798470339
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798477269
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798477549
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798485049
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798492265
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798499750
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798507255
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798514463
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798522272
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798529746
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798536947
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798544148
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798551356
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798558855
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798563664
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798566055
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798573548
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798580757
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798588249
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798595745
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798602948
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798610470
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798617950
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798625159
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798632651
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798639852
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798647057
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798650065
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798654261
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798661751
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798668954
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798676452
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798683948
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798691453
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798698658
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798705861
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798713062
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798720546
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798728042
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798735268
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798736466
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798742753
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798750247
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798757753
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798765260
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798772477
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798779950
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798787162
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798794644
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798802147
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798809655
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798816859
+  },
+  {
+   "e": "",
+   "k": "daily_summary",
+   "ok": true,
+   "t": 1798822870
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798824348
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798831850
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798839059
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798846261
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798853738
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798860943
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798868435
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798875638
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798882854
+  },
+  {
+   "e": "",
+   "k": "status",
+   "ok": true,
+   "t": 1798890352
+  }
+ ],
+ "history": [
+  {
+   "closed": 1798100725,
+   "grade": "GOOD",
+   "hour": 16,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 2.788,
+   "opened": 1798043762,
+   "parts": {
+    "Flow": 4,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": -2,
+    "Patterns": 0,
+    "Regime": 3,
+    "SMC": 4,
+    "Trend": 20
+   },
+   "pnl": 2.605,
+   "result": "tp",
+   "s1": 29,
+   "score": 40,
+   "side": "BUY",
+   "stop_pct": 1.302,
+   "sym": "WBTCUSDT",
+   "v2": null
+  },
+  {
+   "closed": 1798101323,
+   "grade": "GOOD",
+   "hour": 17,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 2.578,
+   "opened": 1798047951,
+   "parts": {
+    "Flow": -1,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": -2,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 10,
+    "Trend": 20
+   },
+   "pnl": 2.554,
+   "result": "tp",
+   "s1": 27,
+   "score": 40,
+   "side": "BUY",
+   "stop_pct": 1.277,
+   "sym": "BTCUSDT",
+   "v2": null
+  },
+  {
+   "closed": 1798124738,
+   "grade": "GOOD",
+   "hour": 17,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 3.723,
+   "opened": 1798045263,
+   "parts": {
+    "Flow": -4,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 6,
+    "SMC": 10,
+    "Trend": 16
+   },
+   "pnl": 3.564,
+   "result": "tp",
+   "s1": 27,
+   "score": 41,
+   "side": "BUY",
+   "stop_pct": 1.782,
+   "sym": "DASHUSDT",
+   "v2": null
+  },
+  {
+   "closed": 1798127724,
+   "grade": "GOOD",
+   "hour": 17,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 5.014,
+   "opened": 1798045263,
+   "parts": {
+    "Flow": 4,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 9,
+    "SMC": -1,
+    "Trend": 16
+   },
+   "pnl": 4.974,
+   "result": "tp",
+   "s1": 28,
+   "score": 47,
+   "side": "BUY",
+   "stop_pct": 2.487,
+   "sym": "ALGOUSDT",
+   "v2": null
+  },
+  {
+   "closed": 1798140639,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 1.817,
+   "opened": 1798124765,
+   "parts": {
+    "Flow": 8,
+    "Levels": 5,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 9,
+    "SMC": 3,
+    "Trend": 16
+   },
+   "pnl": -2.563,
+   "result": "sl",
+   "s1": 38,
+   "score": 57,
+   "side": "BUY",
+   "stop_pct": 2.563,
+   "sym": "ADAUSDT",
+   "v2": {
+    "pass": false,
+    "score": 64.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798209628,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 0.701,
+   "opened": 1798127746,
+   "parts": {
+    "Flow": 4,
+    "Levels": 10,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 8,
+    "Regime": 3,
+    "SMC": 0,
+    "Trend": 16
+   },
+   "pnl": -2.017,
+   "result": "sl",
+   "s1": 40,
+   "score": 53,
+   "side": "BUY",
+   "stop_pct": 2.017,
+   "sym": "NVDABUSDT",
+   "v2": {
+    "pass": true,
+    "score": 72.0,
+    "verdict": "confirmed"
+   }
+  },
+  {
+   "closed": 1798254929,
+   "grade": "GOOD",
+   "hour": 20,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 6.028,
+   "opened": 1798143943,
+   "parts": {
+    "Flow": 4,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 9,
+    "SMC": 6,
+    "Trend": 20
+   },
+   "pnl": 5.775,
+   "result": "tp",
+   "s1": 35,
+   "score": 52,
+   "side": "BUY",
+   "stop_pct": 2.888,
+   "sym": "NOTUSDT",
+   "v2": {
+    "pass": false,
+    "score": 46.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798360235,
+   "grade": "GOOD",
+   "hour": 8,
+   "killzone": 1,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 5.474,
+   "opened": 1798100747,
+   "parts": {
+    "Flow": 4,
+    "Levels": 0,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 9,
+    "SMC": 7,
+    "Trend": 16
+   },
+   "pnl": -0.463,
+   "result": "exp",
+   "s1": 29,
+   "score": 49,
+   "side": "BUY",
+   "stop_pct": 3.84,
+   "sym": "ENAUSDT",
+   "v2": {
+    "pass": true,
+    "score": 73.0,
+    "verdict": "confirmed"
+   }
+  },
+  {
+   "closed": 1798360829,
+   "grade": "GOOD",
+   "hour": 8,
+   "killzone": 1,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 3.208,
+   "opened": 1798101358,
+   "parts": {
+    "Flow": 1,
+    "Levels": 13,
+    "Macro": 4,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 6,
+    "SMC": -3,
+    "Trend": 12
+   },
+   "pnl": 0.134,
+   "result": "exp",
+   "s1": 28,
+   "score": 46,
+   "side": "BUY",
+   "stop_pct": 3.441,
+   "sym": "INJUSDT",
+   "v2": {
+    "pass": false,
+    "score": 69.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798362323,
+   "grade": "GOOD",
+   "hour": 9,
+   "killzone": 1,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.05,
+   "opened": 1798102866,
+   "parts": {
+    "Flow": 11,
+    "Levels": 0,
+    "Macro": -2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "Regime": 1,
+    "SMC": 0,
+    "Trend": 12
+   },
+   "pnl": 0.0,
+   "result": "exp",
+   "s1": 25,
+   "score": 40,
+   "side": "SELL",
+   "stop_pct": 0.032,
+   "sym": "RWUSDUSDT",
+   "v2": {
+    "pass": false,
+    "score": 66.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798378525,
+   "grade": "GOOD",
+   "hour": 8,
+   "killzone": 1,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.56,
+   "opened": 1798360252,
+   "parts": {
+    "Flow": 8,
+    "Levels": 0,
+    "Macro": 2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 7,
+    "Trend": 12
+   },
+   "pnl": -1.099,
+   "result": "sl",
+   "s1": 32,
+   "score": 47,
+   "side": "BUY",
+   "stop_pct": 1.099,
+   "sym": "CRCLBUSDT",
+   "v2": {
+    "pass": false,
+    "score": 74.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798378525,
+   "grade": "GOOD",
+   "hour": 14,
+   "killzone": 1,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 5.197,
+   "opened": 1798207267,
+   "parts": {
+    "Flow": 0,
+    "Levels": 5,
+    "Macro": -2,
+    "Momentum": 7,
+    "Patterns": 4,
+    "Regime": -8,
+    "SMC": 6,
+    "Trend": 16
+   },
+   "pnl": 4.083,
+   "result": "tp",
+   "s1": 38,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 1.961,
+   "sym": "EIGENUSDT",
+   "v2": {
+    "pass": false,
+    "score": 55.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798395349,
+   "grade": "GOOD",
+   "hour": 14,
+   "killzone": 1,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 0.0,
+   "opened": 1798380064,
+   "parts": {
+    "Flow": 8,
+    "Levels": 3,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": -2,
+    "SMC": 3,
+    "Trend": 16
+   },
+   "pnl": -1.632,
+   "result": "sl",
+   "s1": 36,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 1.659,
+   "sym": "FETUSDT",
+   "v2": {
+    "pass": false,
+    "score": 81.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798395349,
+   "grade": "GOOD",
+   "hour": 13,
+   "killzone": 1,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 1.272,
+   "opened": 1798376466,
+   "parts": {
+    "Flow": 0,
+    "Levels": 3,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 1,
+    "SMC": 1,
+    "Trend": 20
+   },
+   "pnl": -1.068,
+   "result": "sl",
+   "s1": 30,
+   "score": 40,
+   "side": "SELL",
+   "stop_pct": 1.08,
+   "sym": "RENDERUSDT",
+   "v2": {
+    "pass": false,
+    "score": 66.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798410925,
+   "grade": "GOOD",
+   "hour": 17,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 3.056,
+   "opened": 1798218057,
+   "parts": {
+    "Flow": 0,
+    "Levels": 0,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 8,
+    "Regime": 9,
+    "SMC": 10,
+    "Trend": 16
+   },
+   "pnl": -3.783,
+   "result": "sl",
+   "s1": 36,
+   "score": 55,
+   "side": "BUY",
+   "stop_pct": 3.783,
+   "sym": "REDUSDT",
+   "v2": {
+    "pass": false,
+    "score": 71.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798413028,
+   "grade": "GOOD",
+   "hour": 8,
+   "killzone": 1,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 1.143,
+   "opened": 1798360846,
+   "parts": {
+    "Flow": 0,
+    "Levels": 10,
+    "Macro": 2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 3,
+    "Trend": 12
+   },
+   "pnl": -1.577,
+   "result": "sl",
+   "s1": 30,
+   "score": 45,
+   "side": "BUY",
+   "stop_pct": 1.577,
+   "sym": "MSTRBUSDT",
+   "v2": {
+    "pass": false,
+    "score": 65.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798414243,
+   "grade": "GOOD",
+   "hour": 13,
+   "killzone": 1,
+   "layers": 4,
+   "layers_avail": 4,
+   "mfe": 5.472,
+   "opened": 1798378543,
+   "parts": {
+    "Flow": 4,
+    "Levels": 5,
+    "Macro": 2,
+    "Momentum": 6,
+    "Patterns": 4,
+    "Regime": 6,
+    "SMC": 0,
+    "Trend": 12
+   },
+   "pnl": -3.4,
+   "result": "sl",
+   "s1": 31,
+   "score": 50,
+   "side": "BUY",
+   "stop_pct": 3.4,
+   "sym": "MONUSDT",
+   "v2": {
+    "pass": false,
+    "score": 60.0,
+    "verdict": "reject"
+   }
+  },
+  {
+   "closed": 1798428323,
+   "grade": "GOOD",
+   "hour": 6,
+   "killzone": 0,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.454,
+   "opened": 1798264863,
+   "parts": {
+    "Flow": 0,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 6,
+    "SMC": 7,
+    "Trend": 12
+   },
+   "pnl": -0.247,
+   "result": "sl",
+   "s1": 28,
+   "score": 46,
+   "side": "BUY",
+   "stop_pct": 0.247,
+   "sym": "TRXUSDT",
+   "v2": {
+    "pass": false,
+    "score": 59.0,
+    "verdict": "reject"
+   }
+  }
+ ],
+ "last_status": 1798890352.7221286,
+ "macro": {
+  "epu_z": 0.9592243128065133,
+  "fng": 12,
+  "t": 1798888223.743554
+ },
+ "open": {},
+ "post": [],
+ "runs": 6,
+ "sent_hour": 0,
+ "signals": {},
+ "stats": {
+  "exp": 3,
+  "fake": 2,
+  "grades": {
+   "GOOD": {
+    "exp": 3,
+    "sl": 9,
+    "tp": 6
+   }
+  },
+  "pnl": 5.8385,
+  "post_n": 9,
+  "sides": {
+   "BUY": {
+    "exp": 2,
+    "sl": 7,
+    "tp": 5
+   },
+   "SELL": {
+    "exp": 1,
+    "sl": 2,
+    "tp": 1
+   }
+  },
+  "sl": 9,
+  "tp": 6,
+  "v2": {
+   "pass": {
+    "exp": 1,
+    "sl": 1,
+    "tp": 0
+   },
+   "reject": {
+    "exp": 2,
+    "sl": 8,
+    "tp": 2
+   }
+  }
+ }
+}

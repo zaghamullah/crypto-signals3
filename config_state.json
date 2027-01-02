@@ -1,0 +1,237 @@
+{
+ "effective": {
+  "alerts": {
+   "daily_summary": {
+    "bot": "TELEGRAM_STATUS_TOKEN",
+    "chat": "TELEGRAM_STATUS_CHAT_ID",
+    "cooldown_minutes": 0,
+    "enabled": true,
+    "retries": 2,
+    "time": "22:00",
+    "timezone": "Asia/Karachi"
+   },
+   "signals": {
+    "bot": "TELEGRAM_TOKEN",
+    "chat": "TELEGRAM_CHAT_ID",
+    "cooldown_minutes": 0,
+    "enabled": true,
+    "retries": 2
+   },
+   "status": {
+    "bot": "TELEGRAM_STATUS_TOKEN",
+    "chat": "TELEGRAM_STATUS_CHAT_ID",
+    "cooldown_minutes": 0,
+    "enabled": true,
+    "interval_minutes": 120,
+    "retries": 2
+   },
+   "trade_close": {
+    "bot": "TELEGRAM_TOKEN",
+    "chat": "TELEGRAM_CHAT_ID",
+    "cooldown_minutes": 0,
+    "enabled": true,
+    "retries": 2
+   }
+  },
+  "bot": {
+   "name": "",
+   "site_url": ""
+  },
+  "concepts": {
+   "bollinger": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "bos_choch": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "candle_patterns": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "cross": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "divergence": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "ema_trend": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "fvg": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "liquidity_sweep": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "macd": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "order_block": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "premium_discount": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "rsi": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "support_resistance": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "taker_ratio": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "trendline": {
+    "enabled": true,
+    "weight": 1.0
+   },
+   "volume": {
+    "enabled": true,
+    "weight": 1.0
+   }
+  },
+  "config_version": 2,
+  "exit_management": {
+   "exit_mode": "atr",
+   "min_rr": 1.5,
+   "rr": 2.0,
+   "smc_buffer": 0.4,
+   "tp_buffer": 0.15
+  },
+  "logging": {
+   "keep_deliveries": 100
+  },
+  "market": {
+   "max_deep": 30,
+   "top_n": 100
+  },
+  "profile": "balanced",
+  "risk_management": {
+   "cautious_mode": {
+    "enabled": true,
+    "max_win_rate": 0.2,
+    "min_trades": 8,
+    "window": 10
+   },
+   "max_alerts_per_run": 15,
+   "max_open": 6,
+   "max_same_side": 4,
+   "max_sl_pct": 4.0
+  },
+  "scheduler": {
+   "expire_hours": 72,
+   "quiet_hours_utc": [],
+   "scan_interval_minutes": 5
+  },
+  "signal_engine": {
+   "btc_filter": true,
+   "engine": "shadow",
+   "good_score": 40,
+   "great_score": 60,
+   "min_confirm_layers": 3,
+   "pre_score": 25,
+   "require_daily_trend": false
+  },
+  "signal_quality": {
+   "additional_confirmation": {
+    "require_15m": true,
+    "require_5m": true
+   },
+   "adx_min": 18,
+   "filters": {
+    "conflicting_indicators": true,
+    "high_volatility": true,
+    "htf_ltf_conflict": true,
+    "low_volume": true,
+    "min_rr": true,
+    "news_event": false,
+    "sideways": true,
+    "weak_trend": true
+   },
+   "long_min_score": 70,
+   "low_volume_ratio": 0.5,
+   "max_atr_pct": 6.0,
+   "min_rr": 1.5,
+   "min_score": 70,
+   "short_min_score": 70,
+   "strong_score": 80,
+   "weights": {
+    "entry": 15,
+    "htf": 20,
+    "momentum": 10,
+    "rr": 10,
+    "smc": 15,
+    "structure": 20,
+    "volume": 10
+   }
+  },
+  "timezone": {
+   "display": "Asia/Karachi"
+  },
+  "trading": {
+   "mode": "paper",
+   "sides": "both",
+   "signals_enabled": true,
+   "trading_enabled": false
+  },
+  "ui_mode": "basic"
+ },
+ "history": [
+  {
+   "at": 1798042531,
+   "changed": [
+    "first run"
+   ],
+   "errors": 0,
+   "hash": "06876951f5",
+   "source": "config.json"
+  },
+  {
+   "at": 1798071027,
+   "changed": [
+    "signal_engine.engine"
+   ],
+   "errors": 0,
+   "hash": "98a3e6b16c",
+   "source": "config.json"
+  }
+ ],
+ "last_good_raw": {
+  "alerts": {
+   "daily_summary": {
+    "time": "22:00",
+    "timezone": "Asia/Karachi"
+   },
+   "status": {
+    "interval_minutes": 120
+   }
+  },
+  "bot": {
+   "name": "",
+   "site_url": ""
+  },
+  "config_version": 2,
+  "profile": "balanced",
+  "signal_engine": {
+   "engine": "shadow"
+  },
+  "trading": {
+   "sides": "both",
+   "signals_enabled": true
+  },
+  "ui_mode": "basic"
+ }
+}
